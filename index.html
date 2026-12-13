@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-525eWZI6JrYjNEpnnrucP2RdXTu1ZhjG9+plUCrGB44='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modeling Lunch</title>
+<meta name="description" content="Modeling Lunch: weekly brownbag research seminar on quantitative marketing at Korea University Business School. Schedule, leaders and readings by season.">
+<!-- Link preview (KakaoTalk, Slack, etc.). After the GitHub repository is made, (set for GitHub user Wasaaab1). -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Modeling Lunch">
+<meta property="og:title" content="Modeling Lunch">
+<meta property="og:description" content="Marketing Modeling &amp; Analytics Brownbag Seminar · Korea University Business School">
+<meta property="og:url" content="https://wasaaab1.github.io/modeling-lunch/">
+<meta property="og:image" content="https://wasaaab1.github.io/modeling-lunch/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141112" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css" integrity="sha384-STKhRt1NV3HXjdmg+AShIj4xPalD60MD7yH6ukZ6j92lz4b5f/7O/FB+LFVBipAU" crossorigin="anonymous">
+<style>
+/* colors: plain values (light) + a dark-mode override. No light-dark()/color-mix(), so older iPhones (Safari < 17.5) get the same colors. */
+:root{color-scheme:light dark;--bg:#ffffff;--ink:#1c1a1b;--mute:#6f6968;--faint:#8e8786;--line:#e6e1e0;--soft:#f7f4f3;--red:#8b0029;--onred:#ffffff;--hdr:#ffffff;--ring:rgba(139,0,41,.55)}
+@media (prefers-color-scheme:dark){:root{--bg:#141112;--ink:#f1ecec;--mute:#a99fa0;--faint:#857b7c;--line:#352d2f;--soft:#1d191a;--red:#e8708a;--onred:#141112;--hdr:#141112;--ring:rgba(232,112,138,.55)}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Pretendard,"Pretendard Variable",-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;overflow-x:hidden;overflow-x:clip}
+a{color:var(--red)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+[hidden]{display:none!important}
+
+/* header + navigation: unselected items are faint, the selected one is dark, bold and underlined */
+/* header: transparent over the banner at the top of the page; white (dark in dark mode) with a bottom line once the page is scrolled */
+header{position:sticky;top:0;z-index:5;background:transparent;border-bottom:1px solid transparent;transition:background-color .2s,border-color .2s}
+header.solid{background:var(--hdr);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom-color:var(--line)}
+header .wrap{display:flex;align-items:center;gap:20px;min-height:64px;flex-wrap:wrap}
+/* wordmark: JBayes LAB picture, light and dark versions */
+.brand{display:block;text-decoration:none;padding:6px 0}
+.wm{display:block;height:24px;width:auto;margin-top:3px}
+nav{display:flex;gap:6px;margin-inline-start:auto;flex-wrap:wrap;align-items:center}
+.nav-i{font:inherit;font-size:14px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);text-decoration:none;background:none;border:0;padding:10px 12px;min-height:44px;cursor:pointer;position:relative;display:inline-flex;align-items:center;gap:6px}
+.nav-i:hover{color:var(--ink)}
+.nav-i[aria-current=page]{color:var(--ink);font-weight:700}
+.nav-i[aria-current=page]::after{content:"";position:absolute;left:12px;right:12px;bottom:6px;height:2px;background:currentColor}
+.drop{position:relative}
+.menu{position:absolute;z-index:6;top:calc(100% + 4px);right:0;min-width:200px;max-height:340px;overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 28px rgba(0,0,0,.12);padding:6px}
+.menu .gy{font-size:12px;color:var(--mute);padding:6px 12px 2px;letter-spacing:.06em}
+.menu a{display:block;padding:9px 12px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:15px}
+.menu a:hover,.menu a[aria-current=page]{background:var(--soft)}
+.menu .none{padding:10px 12px;color:var(--mute);font-size:14px}
+.menu a.srch{border-top:1px solid var(--line);margin-top:6px;padding-top:11px;color:var(--red);border-radius:0 0 8px 8px}
+/* search page */
+.sbar{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 6px}
+.sbar input,.sbar select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px}
+.sbar input{flex:1 1 260px;min-width:0}.sbar select{flex:0 1 auto;max-width:100%}
+.sbar input:focus,.sbar select:focus{outline:2px solid var(--ring);outline-offset:1px}
+.scount{color:var(--mute);font-size:14px;margin:8px 0 0}
+.sea{display:block;font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--red);margin:0 0 4px;text-decoration:none}
+.sea:hover{text-decoration:underline}
+mark{background:rgba(139,0,41,.13);color:inherit;border-radius:2px;padding:0 1px}
+:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
+
+/* hero */
+.hero{position:relative;background:#f8f6f5;border-bottom:1px solid var(--line);margin-top:calc(-1 * var(--hh,65px))}
+@media (prefers-color-scheme:dark){.hero{background:#1a1516}.hero img{filter:invert(.92) hue-rotate(180deg) saturate(1.4)}}
+.hero img{display:block;width:100%;height:calc(clamp(200px,28vw,320px) + var(--hh,65px));object-fit:cover}
+.hero.small img{height:calc(clamp(120px,13vw,160px) + var(--hh,65px))}
+.hero .cap{position:absolute;top:0;right:0;bottom:0;left:0;display:flex;align-items:center;padding-top:var(--hh,65px)}
+.hero h1{font-size:clamp(34px,5.6vw,56px);line-height:1.05;margin:0;font-weight:700;letter-spacing:-.02em}
+.hero.small h1{font-size:clamp(28px,4vw,42px)}
+.hero p{margin:10px 0 0;font-size:clamp(15px,1.8vw,18px);color:var(--mute);max-width:40ch}
+
+main{padding:48px 0 64px}
+h2{font-size:clamp(24px,3vw,30px);line-height:1.15;margin:0 0 14px}
+.kick{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 6px;font-weight:600}
+.msg{color:var(--mute)}
+
+/* home: same plain theme as the season page */
+.kick.red{color:var(--red)}
+.block.nextb{position:relative;z-index:2;margin:-72px 0 0;padding:20px 26px 22px;background:var(--bg);border:1px solid var(--line);border-left:3px solid var(--red);border-radius:0 12px 12px 0;box-shadow:0 6px 20px rgba(60,10,25,.07)}
+.block.nextb:first-child{padding-top:20px}
+.block.nextb+.block{padding-top:36px}
+@media(max-width:600px){.block.nextb{margin-top:-52px;padding:16px 18px 18px}.block.nextb:first-child{padding-top:16px}.block.nextb+.block{padding-top:28px}}
+.nextb .big{font-size:clamp(22px,2.6vw,28px);font-weight:700;line-height:1.25;margin:2px 0 12px}
+.nextb .big .tm{font-weight:500;color:var(--mute)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}
+@media(max-width:780px){.two{grid-template-columns:minmax(0,1fr);gap:32px}}
+.aboutp{margin:0;max-width:60ch}
+/* old card styles (unused) */
+.cards{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+@media(max-width:780px){.cards{grid-template-columns:minmax(0,1fr)}}
+.card{border:1px solid var(--line);border-radius:14px;padding:22px 24px;background:var(--bg)}
+.card.next{background:var(--soft)}
+.card .big{font-size:22px;font-weight:700;line-height:1.3;margin:2px 0 10px}
+.more{display:inline-block;margin-top:14px;font-weight:600;text-decoration:none}
+.more:hover{text-decoration:underline}
+.about{margin-top:40px;max-width:72ch}
+.about p{margin:0;color:var(--ink)}
+
+/* label / value rows: one system used everywhere (home, season info, sessions) */
+dl.kv{margin:0;display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:6px 16px}
+dl.kv dt{color:var(--mute);align-self:start;white-space:nowrap}
+dl.kv dd{margin:0;max-width:68ch;align-self:start;overflow-wrap:break-word}
+.cite{display:block;overflow-wrap:break-word}
+.cite+.cite{margin-top:10px}
+.cite .ti{font-weight:600}
+.cite.compact .src{white-space:nowrap}
+.cite.compact.stack .src{display:block;white-space:normal}
+.nextb dl.kv dd{max-width:92ch}
+.names{display:flex;flex-wrap:wrap;column-gap:.35em}
+.names span{max-width:100%}
+.names span:not(:last-child)::after{content:","}
+@media(max-width:600px){dl.kv{grid-template-columns:minmax(0,1fr);gap:0}dl.kv dt{font-size:13px;margin-top:8px}dl.kv dt:first-child{margin-top:0}}
+
+/* season page */
+.block{padding:28px 0;border-bottom:1px solid var(--line)}
+.block:first-child{padding-top:0}
+.block:last-child{border-bottom:0;padding-bottom:0}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);display:inline-flex;align-items:center;text-decoration:none}
+.btn.pri{background:var(--red);color:var(--onred);border-color:var(--red)}
+.ent{padding:18px 0;border-bottom:1px solid var(--line)}
+.ent:last-child{border-bottom:0}
+.when{font-weight:700;font-variant-numeric:tabular-nums;margin:0 0 8px;overflow-wrap:break-word}
+.when .tm{font-weight:500;color:var(--mute)}
+.tag{font-size:12px;font-weight:700;color:var(--red);margin-inline-start:10px;letter-spacing:.06em}
+.note{color:var(--mute);margin:12px 0 0;max-width:68ch}
+/* footer: full-width Korea University crimson band; name, address and last update on the left, school logo on the right */
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px 32px}
+.foot p{margin:0}
+.fn{color:#fff;font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:15px}
+.fa{color:rgba(255,255,255,.8);margin-top:8px!important}
+#lastup{color:rgba(255,255,255,.75);font-size:12.5px;font-variant-numeric:tabular-nums;margin-top:12px!important}
+.flogo{display:block;height:46px;width:auto}
+@media(max-width:520px){.ps{display:none}}@media(max-width:340px){.nav-i{padding:10px 5px}.nav-i[aria-current=page]::after{left:5px;right:5px}}
+@media(max-width:600px){
+ body{font-size:14.5px;line-height:1.55}
+ h2{font-size:21px}
+ .hero h1{font-size:30px}.hero.small h1{font-size:25px}.hero p{font-size:14px}
+ .hero img{height:calc(170px + var(--hh,65px))}.hero.small img{height:calc(110px + var(--hh,65px))}
+ /* one-row header on phones: smaller menu, smaller wordmark, "Past seasons" shortened to "Past" on narrow screens */
+ header .wrap{flex-wrap:nowrap;gap:10px}nav{gap:0;flex-wrap:nowrap}
+ .wm{height:20px;margin-top:1px}
+ .nav-i{font-size:11.5px;letter-spacing:.05em;padding:10px 6px;white-space:nowrap}
+ .nav-i[aria-current=page]::after{left:6px;right:6px}
+ .nextb .big{font-size:19px}
+ .kick{font-size:11.5px}
+ dl.kv dt{font-size:12px}
+ main{padding:32px 0 48px}
+ .block{padding:22px 0}
+ footer{font-size:12.5px;padding:34px 0 40px}.fn{font-size:13.5px}#lastup{font-size:11.5px}.flogo{height:38px}
+ .btn{font-size:14px;min-height:42px}
+ .note{font-size:13.5px}
+}
+footer{padding:44px 0 52px;background:#8b0029;color:rgba(255,255,255,.8);font-size:14px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="brand" href="#/home" aria-label="JBayes Lab, Modeling Lunch home"><picture><source srcset="assets/jbayes-dark.png" media="(prefers-color-scheme: dark)"><img class="wm" src="assets/jbayes.png" alt="JBayes Lab" width="831" height="228"></picture></a>
+<nav aria-label="Main">
+<a class="nav-i" id="n-home" href="#/home">Home</a>
+<a class="nav-i" id="n-cur" href="#/home">This season</a>
+<div class="drop"><button class="nav-i" id="n-past" type="button" aria-haspopup="true" aria-expanded="false">Past<span class="ps"> seasons</span> <span aria-hidden="true">▾</span></button>
+<div class="menu" id="pmenu" hidden></div></div>
+</nav>
+</div></header>
+
+<div class="hero" id="hero">
+<img alt="" src="assets/banner.webp">
+<div class="cap"><div class="wrap" style="width:100%">
+<h1 id="htitle">Modeling Lunch</h1>
+<p id="hsub">Marketing Modeling &amp; Analytics Brownbag Seminar · Korea University Business School</p>
+</div></div>
+</div>
+
+<main><div class="wrap">
+
+<div id="p-home">
+<div class="block nextb">
+<p class="kick red" id="nx-kick">Next session</p>
+<div id="nx-body"><p class="msg">Loading…</p></div>
+</div>
+<div class="block two">
+<div>
+<p class="kick" id="hs-kick">This season</p>
+<h2 id="hs-title">–</h2>
+<dl class="kv" id="hs-info"></dl>
+<a class="more" id="hs-more" href="#/home">See all sessions →</a>
+</div>
+<div>
+<p class="kick">About</p>
+<h2>Modeling Lunch</h2>
+<p class="aboutp">Modeling Lunch is a weekly brownbag research seminar on quantitative marketing, consumer modeling and related methods at Korea University Business School. Each session, a member presents a paper or work in progress, and the group discusses the model, code and estimation over lunch.</p>
+</div>
+</div>
+</div>
+
+<div id="p-season" hidden>
+<div class="block">
+<p class="kick" id="ss-kick"></p>
+<h2 id="ss-title"></h2>
+<dl class="kv" id="ss-info"></dl>
+</div>
+<div class="block">
+<h2>Members</h2>
+<div class="names" id="ss-members"></div>
+<p class="note">Slides, papers and R code for each session are in a Google Drive folder shared with members only.</p>
+<div class="btns"><a class="btn pri" href="https://drive.google.com/drive/folders/1OKuKmNCJWHQS9ofqCTpuTkbG5gRybX7v" target="_blank" rel="noopener">Members' materials (Google Drive)</a><a class="btn" id="editlink" hidden target="_blank" rel="noopener">Edit the schedule</a></div>
+</div>
+<div class="block">
+<h2>Sessions</h2>
+<div id="ss-list"></div>
+</div>
+</div>
+
+<div id="p-search" hidden>
+<div class="block">
+<div class="sbar" role="search">
+<input id="sq" type="search" placeholder="Search leader, topic or reading" aria-label="Search sessions" autocomplete="off">
+<select id="sp" aria-label="Leader"></select>
+<select id="ssn" aria-label="Season"></select>
+</div>
+<p class="scount" id="scount" aria-live="polite"></p>
+</div>
+<div class="block"><div id="slist"></div></div>
+</div>
+
+</div></main>
+<footer><div class="wrap foot"><div><p class="fn">Modeling Lunch</p><p class="fa">Korea University Business School, 145 Anam-ro, Seongbuk-gu, Seoul 02841, Korea</p><p id="lastup" hidden></p></div><img class="flogo" alt="Korea University" src="assets/ku-wordmark-white.png" width="211" height="80"></div></footer>
+<script src="data.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad=n=>String(n).padStart(2,"0");
+const today=(()=>{const d=new Date();return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())})();
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const DAY=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const fmt=iso=>{const [y,m,d]=iso.split("-").map(Number);return MON[m-1]+" "+d+", "+y};
+const fmtDay=iso=>{const [y,m,d]=iso.split("-").map(Number);return DAY[new Date(y,m-1,d).getDay()]+", "+fmt(iso)};
+const safeUrl=u=>/^https:\/\//i.test(String(u||"").trim())?String(u).trim():"";
+const C=window.CONFIG||{};
+if(safeUrl(C.editUrl)){const a=$("editlink");a.href=safeUrl(C.editUrl);a.hidden=false;}
+/* season tabs: 26-1 Spring, 26-S Summer, 26-2 Fall, 26-W Winter (the winter after the fall of that year) */
+const SEASON=/^\d{2}-[1-9SW]$/i;
+const TERM={"1":"Spring","S":"Summer","2":"Fall","W":"Winter"};
+const term=n=>{const [y,t]=n.split("-");return "20"+y+" "+(TERM[t]||"Term "+t)};
+const RANK={"1":1,"S":2,"2":3,"W":4};
+const skey=n=>{const [y,t]=n.split("-");return Number(y)*100+(RANK[t]||4+Number(t))};
+function isoOf(v){v=String(v||"").trim();const m=v.match(/^(\d{4})\s*[-./]\s*(\d{1,2})\s*[-./]\s*(\d{1,2})/);return m?m[1]+"-"+pad(m[2])+"-"+pad(m[3]):null}
+function hm(v){v=String(v||"").trim();const m=v.match(/(\d{1,2}):(\d{2})/);if(!m)return v;let H=+m[1];if(/pm|오후/i.test(v)&&H<12)H+=12;if(/am|오전/i.test(v)&&H==12)H=0;return pad(H)+":"+m[2]}
+function clean(list){return (list||[]).filter(s=>s&&SEASON.test(String(s.name||"").trim())).map(s=>({name:String(s.name).trim().toUpperCase(),info:s.info||{},
+ sessions:(s.sessions||[]).map(x=>({...x,d:isoOf(x.d),s:hm(x.s),e:hm(x.e)})).filter(x=>x.d).sort((a,b)=>a.d.localeCompare(b.d))})).sort((a,b)=>skey(b.name)-skey(a.name))}
+const brief=r=>r.t||(r.r?String(r.r).replace(/^.*?\(\d{4}[a-z]?\)\.?\s*/,"").replace(/^(.*?[.?!])\s.*$/s,"$1").replace(/\.$/,""):"");
+let seasons=[],nx=null;
+
+// One date format everywhere: "Mon, Dec 8, 2026 · 11:30–13:30"
+const whenText=r=>esc(fmtDay(r.d))+(r.s?`<span class="tm"> · ${esc(r.s)}${r.e?"–"+esc(r.e):""}</span>`:"");
+// Citation in three lines, INFORMS (Marketing Science) reference style:
+// "Kim J, Allenby GM, Rossi PE (2002)" / "Title." / "*Marketing Sci.* 21(3):229–250."
+// Only the journal name is italic (Korean journal names too).
+const JNAME=String.raw`[A-Z가-힣][A-Za-z가-힣.&-]*(?:\s+[A-Z가-힣&][A-Za-z가-힣.&-]*)*`;
+const RE_ISSUE=new RegExp(String.raw`^(.+?\(\d{4}[a-z]?\))\s+(.+?[.?!])\s+(${JNAME})\s+(\d+(?:\([^)]*\))?:\S+?)\.?$`);
+const RE_EPUB=new RegExp(String.raw`^(.+?\(\d{4}[a-z]?\))\s+(.+?[.?!])\s+(${JNAME}),\s+(ePub ahead of print.*?)\.?$`);
+const jour=n=>`<i>${esc(n)}</i>`;
+// compact (Home only): title and source sit on one line when they fit on the screen;
+// fitCites() moves the source to its own line when they don't.
+function cite(c,compact){
+ c=String(c||"").trim(); if(!c)return "";
+ let m=c.match(RE_ISSUE), third="";
+ if(m)third=jour(m[3])+" "+esc(m[4])+".";
+ else if((m=c.match(RE_EPUB)))third=jour(m[3])+", "+esc(m[4])+".";
+ if(!m){const a=c.match(/^(.+?\(\d{4}[a-z]?\))\s+(.+)$/);
+  // Not in INFORMS form: show it as plain text (no bold) rather than guess where the title is.
+  return `<span class="cite">${esc(c)}</span>`}
+ if(compact)return `<span class="cite compact">${esc(m[1])}<br><span class="ti">${esc(m[2])}</span> <span class="src">${third}</span></span>`;
+ return `<span class="cite">${esc(m[1])}<br><span class="ti">${esc(m[2])}</span><br>${third}</span>`}
+function fitCites(){document.querySelectorAll(".cite.compact").forEach(c=>{
+ const ti=c.querySelector(".ti"),src=c.querySelector(".src");if(!ti||!src)return;
+ c.classList.remove("stack");
+ const t=[...ti.getClientRects()], s=[...src.getClientRects()];
+ const fits=t.length===1&&s.length>0&&s.every(r=>Math.abs(r.top-t[0].top)<2);
+ if(!fits)c.classList.add("stack")})}
+window.addEventListener("resize",()=>{clearTimeout(window.__fc);window.__fc=setTimeout(fitCites,120)});
+const names=s=>`<span class="names">${String(s||"").split(/\s*,\s*/).filter(Boolean).map(n=>`<span>${esc(n)}</span>`).join("")}</span>`;
+const count=n=>n+(n===1?" session":" sessions");
+function rows(list){return `<dl class="kv">${list.filter(x=>x&&x[1]).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${v}</dd>`).join("")}</dl>`}
+function sessionRows(r,withLink,compact){
+ const others=String(r.o||"").split(/\n+/).map(x=>x.trim()).filter(Boolean);
+ return rows([["Leader",esc(r.p||"TBC")],["Topic",r.t?esc(r.t):""],["Main reading",cite(r.r,compact)],["Other readings",others.map(x=>cite(x,compact)).join("")],
+  ["Materials",withLink&&safeUrl(r.u)?`<a href="${esc(safeUrl(r.u))}" target="_blank" rel="noopener">Materials (members only)</a>`:""]])}
+function entry(r){
+ const tag=nx&&r.d===nx.d?'<span class="tag">NEXT</span>':"";
+ const sea=r._s?`<a class="sea" href="#/season/${esc(r._s)}">${esc(term(r._s))} · ${esc(r._s)} ML</a>`:"";
+ return `<div class="ent">${sea}<p class="when">${whenText(r)}${tag}</p>${sessionRows(r,true)}</div>`}
+function seasonRows(s,withMembers){const i=s.info||{};const past=s!==seasons[0];
+ return rows([["Term",i.term?esc(i.term):""],["When",i.when?esc(i.when):""],["Time",i.time?esc(i.time):""],["Venue",i.venue?esc(i.venue):""],
+  ["Sessions",past?count(s.sessions.length):""],["Members",withMembers&&i.members?names(i.members):""]])}
+
+function renderHome(){
+ const s=seasons[0];
+ $("hs-title").textContent=s?term(s.name):"No season yet";
+ $("hs-info").outerHTML=`<div id="hs-info">${s?seasonRows(s,true):""}</div>`;
+ $("hs-more").href=s?"#/season/"+s.name:"#/home"; $("hs-more").hidden=!s;
+ if(nx){
+  $("nx-body").innerHTML=`<p class="big">${whenText(nx)}</p>${sessionRows(nx,false,true)}`;
+  requestAnimationFrame(fitCites); if(document.fonts)document.fonts.ready.then(fitCites);
+ }else{
+  const all=seasons.flatMap(x=>x.sessions).sort((a,b)=>b.d.localeCompare(a.d)),l=all[0];
+  $("nx-body").innerHTML=`<p class="big">The next season's schedule will be announced soon.</p>`+
+   (l?rows([["Last session",esc(fmtDay(l.d))+(brief(l)?"<br>"+esc(brief(l)):"")]]):"");
+ }}
+function renderSeason(s){
+ const isCur=s===seasons[0];
+ $("ss-kick").textContent=isCur?"This season":"Past season";
+ $("ss-title").textContent="Season info";
+ $("ss-info").outerHTML=`<div id="ss-info">${seasonRows(s,false)}</div>`;
+ $("ss-members").outerHTML=`<div id="ss-members">${(s.info&&s.info.members)?names(s.info.members):"–"}</div>`;
+ const list=s.sessions.slice().sort((a,b)=>b.d.localeCompare(a.d));
+ $("ss-list").innerHTML=list.length?list.map(entry).join(""):'<p class="msg">No sessions listed yet.</p>';
+}
+// Search across all seasons: every word must appear in the leader, topic, readings, date or season name.
+const fold=t=>String(t||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+function hay(r){return fold([r.p,r.t,r.r,r.o,r.d,fmtDay(r.d),r._s,term(r._s)].join(" "))}
+function markText(root,words){if(!words.length)return;
+ const re=new RegExp(words.map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|"),"gi");
+ const nodes=[],tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+ while(tw.nextNode())if(!tw.currentNode.parentNode.closest("mark,.sea"))nodes.push(tw.currentNode);
+ nodes.forEach(n=>{const t=n.nodeValue;re.lastIndex=0;if(!re.test(t))return;re.lastIndex=0;
+  const f=document.createDocumentFragment();let last=0,m;
+  while((m=re.exec(t))){f.append(t.slice(last,m.index));const k=document.createElement("mark");k.textContent=m[0];f.append(k);last=m.index+m[0].length}
+  f.append(t.slice(last));n.replaceWith(f)})}
+function allSessions(){return seasons.flatMap(x=>x.sessions.map(r=>({...r,_s:x.name}))).sort((a,b)=>b.d.localeCompare(a.d))}
+function fillSearchControls(){
+ const all=allSessions(), lead=[...new Set(all.flatMap(r=>String(r.p||"").split(/\s*,\s*/)).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
+ const keep=(el,v)=>{el.value=[...el.options].some(o=>o.value===v)?v:""};
+ const p=$("sp").value, n=$("ssn").value;
+ $("sp").innerHTML='<option value="">All leaders</option>'+lead.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join("");
+ $("ssn").innerHTML='<option value="">All seasons</option>'+seasons.map(s=>`<option value="${esc(s.name)}">${esc(term(s.name))}</option>`).join("");
+ keep($("sp"),p); keep($("ssn"),n)}
+function readSearchHash(){const q=location.hash.split("?")[1]||"";const u=new URLSearchParams(q);return {q:u.get("q")||"",p:u.get("leader")||"",s:(u.get("season")||"").toUpperCase()}}
+function writeSearchHash(){const u=new URLSearchParams();if($("sq").value.trim())u.set("q",$("sq").value.trim());if($("sp").value)u.set("leader",$("sp").value);if($("ssn").value)u.set("season",$("ssn").value);
+ const h="#/search"+(u.toString()?"?"+u.toString():"");if(location.hash!==h)history.replaceState(null,"",h)}
+function runSearch(){
+ const words=fold($("sq").value).split(/\s+/).filter(Boolean), p=$("sp").value, sn=$("ssn").value;
+ const list=allSessions().filter(r=>(!sn||r._s===sn)&&(!p||String(r.p||"").split(/\s*,\s*/).includes(p))&&words.every(w=>hay(r).includes(w)));
+ $("scount").textContent=list.length?count(list.length)+(words.length||p||sn?" found":" in all seasons"):"No sessions match. Try fewer or different words.";
+ $("slist").innerHTML=list.map(entry).join("");
+ markText($("slist"),words.map(w=>$("sq").value.split(/\s+/).find(o=>fold(o)===w)||w));
+}
+let stimer;
+$("sq").addEventListener("input",()=>{clearTimeout(stimer);stimer=setTimeout(()=>{writeSearchHash();runSearch()},120)});
+["sp","ssn"].forEach(id=>$(id).addEventListener("change",()=>{writeSearchHash();runSearch()}));
+function route(keep){
+ let h=decodeURIComponent(location.hash.replace(/^#\/?/,""));
+ if(SEASON.test(h))h="season/"+h;
+ const m=h.match(/^season\/(\d{2}-[1-9SW])$/i), s=m&&seasons.find(x=>x.name===m[1].toUpperCase());
+ const cur=seasons[0];
+ const page=/^search(\?|$)/.test(h)?"search":s?"season":"home";
+ $("p-home").hidden=page!=="home"; $("p-season").hidden=page!=="season"; $("p-search").hidden=page!=="search";
+ $("hero").classList.toggle("small",page!=="home");
+ if(page==="home"){$("htitle").textContent="Modeling Lunch";$("hsub").textContent="Marketing Modeling & Analytics Brownbag Seminar · Korea University Business School";renderHome();document.title="Modeling Lunch"}
+ else if(page==="search"){$("htitle").textContent="Search sessions";$("hsub").textContent="All seasons · Modeling Lunch";document.title="Search · Modeling Lunch";
+  fillSearchControls();const q=readSearchHash();if(!keep){$("sq").value=q.q;$("sp").value=q.p;if(![...$("sp").options].some(o=>o.value===q.p))$("sp").value="";$("ssn").value=q.s;if(![...$("ssn").options].some(o=>o.value===q.s))$("ssn").value=""}runSearch()}
+ else{$("htitle").textContent=term(s.name);$("hsub").textContent=s.name+" ML · Modeling Lunch";renderSeason(s);document.title=term(s.name)+" · Modeling Lunch"}
+ const isCur=s&&s===cur, isPast=s&&s!==cur;
+ $("n-home").toggleAttribute("aria-current",page==="home"); if(page==="home")$("n-home").setAttribute("aria-current","page");
+ $("n-cur").removeAttribute("aria-current"); if(isCur)$("n-cur").setAttribute("aria-current","page");
+ $("n-past").removeAttribute("aria-current"); if(isPast)$("n-past").setAttribute("aria-current","page");
+ $("pmenu").querySelectorAll("a").forEach(a=>{a.removeAttribute("aria-current");if(s&&a.dataset.s===s.name)a.setAttribute("aria-current","page")});
+ closeMenu(); if(!keep)window.scrollTo(0,0);
+}
+function closeMenu(){$("pmenu").hidden=true;$("n-past").setAttribute("aria-expanded","false")}
+function build(keep){
+ const all=seasons.flatMap(x=>x.sessions);
+ nx=all.filter(r=>r.d>=today).sort((a,b)=>a.d.localeCompare(b.d))[0]||null;
+ const cur=seasons[0];
+ $("n-cur").textContent=cur?term(cur.name):"This season";
+ $("n-cur").href=cur?"#/season/"+cur.name:"#/home";
+ const past=seasons.slice(1), byYear={};
+ past.forEach(s=>{const y="20"+s.name.slice(0,2);(byYear[y]=byYear[y]||[]).push(s)});
+ $("pmenu").innerHTML=past.length?Object.keys(byYear).sort().reverse().map(y=>`<div class="gy">${esc(y)}</div>`+byYear[y].map(s=>`<a href="#/season/${esc(s.name)}" data-s="${esc(s.name)}">${esc(term(s.name))} · ${esc(s.name)} ML</a>`).join("")).join(""):'<p class="none">No past seasons yet.</p>';
+ $("pmenu").insertAdjacentHTML("beforeend",'<a class="srch" href="#/search">Search all sessions</a>');
+ route(keep);
+}
+$("n-past").addEventListener("click",e=>{e.stopPropagation();const m=$("pmenu");m.hidden=!m.hidden;$("n-past").setAttribute("aria-expanded",String(!m.hidden))});
+document.addEventListener("click",e=>{if(!e.target.closest(".drop"))closeMenu()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("pmenu").hidden){closeMenu();$("n-past").focus()}});
+window.addEventListener("hashchange",()=>route());
+const hd=document.querySelector("header");
+function setHH(){document.documentElement.style.setProperty("--hh",hd.offsetHeight+"px")}
+function setSolid(){const y=window.pageYOffset||document.documentElement.scrollTop||0;if(y>4)hd.classList.add("solid");else hd.classList.remove("solid")}
+setHH();setSolid();window.addEventListener("scroll",setSolid,{passive:true});
+window.addEventListener("resize",()=>{setHH();setSolid()});if(document.fonts)document.fonts.ready.then(setHH);
+const local=clean(window.SEASONS);
+function setUpdated(t){t=String(t||"").trim();const el=$("lastup");if(/^\d{4}-\d{2}-\d{2}/.test(t)){el.textContent="Last update: "+t;el.hidden=false}}
+function start(list,updated,keep){const ok=list.length;seasons=ok?list:local;setUpdated(ok?updated:window.UPDATED);build(keep)}
+// Cache: show the schedule saved on this device from the last visit right away,
+// then replace it when the Google Sheet answers (only if something changed).
+const CKEY="ml-cache-v1";
+const readCache=()=>{try{const j=JSON.parse(localStorage.getItem(CKEY)||"null");return j&&Array.isArray(j.seasons)&&clean(j.seasons).length?j:null}catch(e){return null}};
+const writeCache=j=>{try{localStorage.setItem(CKEY,JSON.stringify({seasons:j.seasons,updated:j.updated}))}catch(e){}};
+if(safeUrl(C.dataUrl)){
+ const cached=readCache(); let shown=cached?JSON.stringify(cached.seasons):null;
+ if(cached)start(clean(cached.seasons),cached.updated);
+ fetch(safeUrl(C.dataUrl)).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{
+  const list=clean(j.seasons); if(!list.length)throw 0;
+  writeCache(j);
+  if(JSON.stringify(j.seasons)!==shown)start(list,j.updated,!!cached); else setUpdated(j.updated);
+ }).catch(()=>{if(!cached)start([])});
+}
+else start([]);
+}
+</script>
+</body>
+</html>
