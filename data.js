@@ -2,7 +2,8 @@
 // CONFIG.dataUrl: the Apps Script web app URL (ends with /exec). When set, the site reads every
 //   season tab of the ML Admin sheet from it, and uses SEASONS below only if it can't be reached.
 // CONFIG.editUrl: link members use to edit the schedule (leave "" to hide the button).
-window.CONFIG={dataUrl:"",editUrl:""};
+window.CONFIG={dataUrl:"https://script.google.com/macros/s/AKfycbxQF7_aCIbA3cezcFjpPZhqa-HixxfMLWcWK1n4UAYq3r2LVJX1R4WyPwvLhhGAAuONng/exec
+",editUrl:""};
 // SEASONS: backup copy of the schedule, one entry per season (name like "26-2").
 // info: term / when / time / venue / members for that season (K1:L5 of the season tab in the sheet).
 // Each session: d = date (YYYY-MM-DD), s/e = start/end time, p = leader,
