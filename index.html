@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-525eWZI6JrYjNEpnnrucP2RdXTu1ZhjG9+plUCrGB44='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-HExEp5V+zlQ+IUl7sr7RAp5bQ8DUgzTFnLurVL24Oa4='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Modeling Lunch</title>
@@ -25,8 +25,8 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css" integrity="sha384-STKhRt1NV3HXjdmg+AShIj4xPalD60MD7yH6ukZ6j92lz4b5f/7O/FB+LFVBipAU" crossorigin="anonymous">
 <style>
 /* colors: plain values (light) + a dark-mode override. No light-dark()/color-mix(), so older iPhones (Safari < 17.5) get the same colors. */
-:root{color-scheme:light dark;--bg:#ffffff;--ink:#1c1a1b;--mute:#6f6968;--faint:#8e8786;--line:#e6e1e0;--soft:#f7f4f3;--red:#8b0029;--onred:#ffffff;--hdr:#ffffff;--ring:rgba(139,0,41,.55)}
-@media (prefers-color-scheme:dark){:root{--bg:#141112;--ink:#f1ecec;--mute:#a99fa0;--faint:#857b7c;--line:#352d2f;--soft:#1d191a;--red:#e8708a;--onred:#141112;--hdr:#141112;--ring:rgba(232,112,138,.55)}}
+:root{color-scheme:light dark;--bg:#ffffff;--ink:#1c1a1b;--mute:#6f6968;--faint:#8e8786;--line:#e6e1e0;--soft:#f7f4f3;--edge:#cbc2c1;--nextbg:#fcf7f8;--red:#8b0029;--onred:#ffffff;--hdr:#ffffff;--ring:rgba(139,0,41,.55)}
+@media (prefers-color-scheme:dark){:root{--bg:#141112;--ink:#f1ecec;--mute:#a99fa0;--faint:#857b7c;--line:#352d2f;--soft:#1d191a;--edge:#4f4547;--nextbg:#1f1618;--red:#e8708a;--onred:#141112;--hdr:#141112;--ring:rgba(232,112,138,.55)}}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Pretendard,"Pretendard Variable",-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;overflow-x:hidden;overflow-x:clip}
 a{color:var(--red)}
@@ -35,15 +35,17 @@ a{color:var(--red)}
 
 /* header + navigation: unselected items are faint, the selected one is dark, bold and underlined */
 /* header: transparent over the banner at the top of the page; white (dark in dark mode) with a bottom line once the page is scrolled */
-header{position:sticky;top:0;z-index:5;background:transparent;border-bottom:1px solid transparent;transition:background-color .2s,border-color .2s}
+header{position:sticky;top:0;z-index:5;background:transparent;border-bottom:1px solid transparent}
+/* top of the page: the menu band over the banner is very slightly darker */
+header:not(.solid){background:rgba(40,30,34,.07)}@media (prefers-color-scheme:dark){header:not(.solid){background:rgba(0,0,0,.18)}}
 header.solid{background:var(--hdr);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom-color:var(--line)}
 header .wrap{display:flex;align-items:center;gap:20px;min-height:64px;flex-wrap:wrap}
 /* wordmark: JBayes LAB picture, light and dark versions */
 .brand{display:block;text-decoration:none;padding:6px 0}
 .wm{display:block;height:24px;width:auto;margin-top:3px}
 nav{display:flex;gap:6px;margin-inline-start:auto;flex-wrap:wrap;align-items:center}
-.nav-i{font:inherit;font-size:14px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);text-decoration:none;background:none;border:0;padding:10px 12px;min-height:44px;cursor:pointer;position:relative;display:inline-flex;align-items:center;gap:6px}
-.nav-i:hover{color:var(--ink)}
+.nav-i{font:inherit;font-size:14px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:#7b7473;text-decoration:none;background:none;border:0;padding:10px 12px;min-height:44px;cursor:pointer;position:relative;display:inline-flex;align-items:center;gap:6px}
+.nav-i:hover{color:var(--ink)}@media (prefers-color-scheme:dark){.nav-i{color:#9a9091}}
 .nav-i[aria-current=page]{color:var(--ink);font-weight:700}
 .nav-i[aria-current=page]::after{content:"";position:absolute;left:12px;right:12px;bottom:6px;height:2px;background:currentColor}
 .drop{position:relative}
@@ -58,7 +60,7 @@ nav{display:flex;gap:6px;margin-inline-start:auto;flex-wrap:wrap;align-items:cen
 .sbar input,.sbar select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px}
 .sbar input{flex:1 1 260px;min-width:0}.sbar select{flex:0 1 auto;max-width:100%}
 .sbar input:focus,.sbar select:focus{outline:2px solid var(--ring);outline-offset:1px}
-.scount{color:var(--mute);font-size:14px;margin:8px 0 0}
+.scount{color:var(--mute);font-size:14px;margin:0 0 4px}.scount.empty{font-size:16px;color:var(--ink);margin:8px 0}
 .sea{display:block;font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--red);margin:0 0 4px;text-decoration:none}
 .sea:hover{text-decoration:underline}
 mark{background:rgba(139,0,41,.13);color:inherit;border-radius:2px;padding:0 1px}
@@ -71,17 +73,18 @@ mark{background:rgba(139,0,41,.13);color:inherit;border-radius:2px;padding:0 1px
 .hero.small img{height:calc(clamp(120px,13vw,160px) + var(--hh,65px))}
 .hero .cap{position:absolute;top:0;right:0;bottom:0;left:0;display:flex;align-items:center;padding-top:var(--hh,65px)}
 .hero h1{font-size:clamp(34px,5.6vw,56px);line-height:1.05;margin:0;font-weight:700;letter-spacing:-.02em}
-.hero.small h1{font-size:clamp(28px,4vw,42px)}
+.hero.small h1{font-size:clamp(36px,5.2vw,56px)}
+.hero.small .cap .wrap{text-align:center}.hero.small p{display:none}
 .hero p{margin:10px 0 0;font-size:clamp(15px,1.8vw,18px);color:var(--mute);max-width:40ch}
 
-main{padding:48px 0 64px}
+main{padding:48px 0 36px}
 h2{font-size:clamp(24px,3vw,30px);line-height:1.15;margin:0 0 14px}
 .kick{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 6px;font-weight:600}
 .msg{color:var(--mute)}
 
 /* home: same plain theme as the season page */
 .kick.red{color:var(--red)}
-.block.nextb{position:relative;z-index:2;margin:-72px 0 0;padding:20px 26px 22px;background:var(--bg);border:1px solid var(--line);border-left:3px solid var(--red);border-radius:0 12px 12px 0;box-shadow:0 6px 20px rgba(60,10,25,.07)}
+.block.nextb{position:relative;z-index:2;margin:-72px 0 0;padding:20px 26px 22px;background:var(--nextbg);border:1px solid var(--line);border-left:3px solid var(--red);border-radius:0 12px 12px 0;box-shadow:0 6px 20px rgba(60,10,25,.07)}
 .block.nextb:first-child{padding-top:20px}
 .block.nextb+.block{padding-top:36px}
 @media(max-width:600px){.block.nextb{margin-top:-52px;padding:16px 18px 18px}.block.nextb:first-child{padding-top:16px}.block.nextb+.block{padding-top:28px}}
@@ -102,7 +105,11 @@ h2{font-size:clamp(24px,3vw,30px);line-height:1.15;margin:0 0 14px}
 .about p{margin:0;color:var(--ink)}
 
 /* label / value rows: one system used everywhere (home, season info, sessions) */
-dl.kv{margin:0;display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:6px 16px}
+/* label/value pairs as tiles: short items two per row on wide screens, long items (Members, Topic, readings) full width */
+dl.kv{margin:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 28px}
+.kvi{min-width:0}.kvi.wide{grid-column:1/-1}
+dl.kv dt{font-size:13px;line-height:1.3;padding:0}dl.kv dd{padding:2px 0 0}
+/* Next-session card: its value column lines up with the lists below the card (card border 3px + padding 26px) */
 dl.kv dt{color:var(--mute);align-self:start;white-space:nowrap}
 dl.kv dd{margin:0;max-width:68ch;align-self:start;overflow-wrap:break-word}
 .cite{display:block;overflow-wrap:break-word}
@@ -114,49 +121,65 @@ dl.kv dd{margin:0;max-width:68ch;align-self:start;overflow-wrap:break-word}
 .names{display:flex;flex-wrap:wrap;column-gap:.35em}
 .names span{max-width:100%}
 .names span:not(:last-child)::after{content:","}
-@media(max-width:600px){dl.kv{grid-template-columns:minmax(0,1fr);gap:0}dl.kv dt{font-size:13px;margin-top:8px}dl.kv dt:first-child{margin-top:0}}
+@media(max-width:600px){dl.kv{grid-template-columns:minmax(0,1fr);gap:9px}dl.kv dt{line-height:1.15}dl.kv dd{padding:1px 0 0}}
 
 /* season page */
 .block{padding:28px 0;border-bottom:1px solid var(--line)}
 .block:first-child{padding-top:0}
 .block:last-child{border-bottom:0;padding-bottom:0}
-.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
 .btn{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);display:inline-flex;align-items:center;text-decoration:none}
 .btn.pri{background:var(--red);color:var(--onred);border-color:var(--red)}
-.ent{padding:18px 0;border-bottom:1px solid var(--line)}
-.ent:last-child{border-bottom:0}
+/* sessions: one card per session; grey left edge, red for the next session */
+.ent{border:1px solid var(--line);border-left:3px solid var(--edge);border-radius:0 10px 10px 0;padding:18px 22px;margin:0 0 14px}
+.ent.next{border-left-color:var(--red)}
+.ent dl.kv dd{max-width:92ch}
+@media(min-width:601px){
+ /* value column lines up with the Season info list above (card border 3px + padding 22px) */
+}
+@media(max-width:600px){.ent{padding:14px 16px;margin-bottom:12px}
+ /* phones: sections are split by a full-width light band instead of a thin line */
+ .block{border-bottom:0}
+ .block:not(.nextb)+.block::before,.two>div+div::before{content:"";display:block;height:8px;background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 -20px 22px}
+ .block:not(.nextb)+.block{padding-top:0}
+}
+.ent:last-child{margin-bottom:0}
 .when{font-weight:700;font-variant-numeric:tabular-nums;margin:0 0 8px;overflow-wrap:break-word}
 .when .tm{font-weight:500;color:var(--mute)}
-.tag{font-size:12px;font-weight:700;color:var(--red);margin-inline-start:10px;letter-spacing:.06em}
+.tag{display:inline-block;vertical-align:middle;position:relative;top:-.1em;font-size:11px;line-height:1;font-weight:700;color:var(--red);border:1px solid currentColor;border-radius:4px;padding:3px 6px 2px;margin-inline-start:10px;letter-spacing:.06em}
 .note{color:var(--mute);margin:12px 0 0;max-width:68ch}
+.mat{margin:10px 0 0}
 /* footer: full-width Korea University crimson band; name, address and last update on the left, school logo on the right */
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px 32px}
-.foot p{margin:0}
+.foot p{margin:0;line-height:1.45}
 .fn{color:#fff;font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:15px}
-.fa{color:rgba(255,255,255,.8);margin-top:8px!important}
-#lastup{color:rgba(255,255,255,.75);font-size:12.5px;font-variant-numeric:tabular-nums;margin-top:12px!important}
-.flogo{display:block;height:46px;width:auto}
+.fa{color:rgba(255,255,255,.8)}.foot p.fa{line-height:1.2;margin:.125em 0}
+/* phones: smaller footer text (this rule must come after the footer rule above) */
+@media(max-width:600px){footer .foot{font-size:12.5px}}
+#lastup{color:rgba(255,255,255,.75);font-size:12.5px;font-variant-numeric:tabular-nums}
+.flogo{display:block;height:37px;width:auto}
 @media(max-width:520px){.ps{display:none}}@media(max-width:340px){.nav-i{padding:10px 5px}.nav-i[aria-current=page]::after{left:5px;right:5px}}
 @media(max-width:600px){
- body{font-size:14.5px;line-height:1.55}
+ body{font-size:15.5px;line-height:1.55}
  h2{font-size:21px}
- .hero h1{font-size:30px}.hero.small h1{font-size:25px}.hero p{font-size:14px}
+ .hero h1{font-size:30px}.hero.small h1{font-size:32px}.hero p{font-size:15px}
  .hero img{height:calc(170px + var(--hh,65px))}.hero.small img{height:calc(110px + var(--hh,65px))}
  /* one-row header on phones: smaller menu, smaller wordmark, "Past seasons" shortened to "Past" on narrow screens */
  header .wrap{flex-wrap:nowrap;gap:10px}nav{gap:0;flex-wrap:nowrap}
  .wm{height:20px;margin-top:1px}
  .nav-i{font-size:11.5px;letter-spacing:.05em;padding:10px 6px;white-space:nowrap}
  .nav-i[aria-current=page]::after{left:6px;right:6px}
- .nextb .big{font-size:19px}
- .kick{font-size:11.5px}
- dl.kv dt{font-size:12px}
- main{padding:32px 0 48px}
+ .nextb .big{font-size:20px}
+ .kick{font-size:12px}
+ dl.kv dt{font-size:13px}
+ main{padding:32px 0 24px}
  .block{padding:22px 0}
- footer{font-size:12.5px;padding:34px 0 40px}.fn{font-size:13.5px}#lastup{font-size:11.5px}.flogo{height:38px}
- .btn{font-size:14px;min-height:42px}
+ footer{font-size:12.5px;padding:20px 0 22px}.fn{font-size:14px}#lastup{font-size:11.5px}.flogo{display:none}
+ .btn{font-size:15px;min-height:44px}
  .note{font-size:13.5px}
 }
-footer{padding:44px 0 52px;background:#8b0029;color:rgba(255,255,255,.8);font-size:14px}
+body{min-height:100vh;display:flex;flex-direction:column}main{flex:1 0 auto}
+footer{padding:26px 0 28px;background:#8b0029;color:rgba(255,255,255,.8);font-size:14px}
 </style>
 </head>
 <body>
@@ -201,16 +224,18 @@ footer{padding:44px 0 52px;background:#8b0029;color:rgba(255,255,255,.8);font-si
 </div>
 
 <div id="p-season" hidden>
-<div class="block">
-<p class="kick" id="ss-kick"></p>
+<div class="block two">
+<div>
+<p class="kick" id="ss-kick" hidden></p>
 <h2 id="ss-title"></h2>
 <dl class="kv" id="ss-info"></dl>
 </div>
-<div class="block">
+<div>
 <h2>Members</h2>
 <div class="names" id="ss-members"></div>
 <p class="note">Slides, papers and R code for each session are in a Google Drive folder shared with members only.</p>
 <div class="btns"><a class="btn pri" href="https://drive.google.com/drive/folders/1OKuKmNCJWHQS9ofqCTpuTkbG5gRybX7v" target="_blank" rel="noopener">Members' materials (Google Drive)</a><a class="btn" id="editlink" hidden target="_blank" rel="noopener">Edit the schedule</a></div>
+</div>
 </div>
 <div class="block">
 <h2>Sessions</h2>
@@ -225,9 +250,8 @@ footer{padding:44px 0 52px;background:#8b0029;color:rgba(255,255,255,.8);font-si
 <select id="sp" aria-label="Leader"></select>
 <select id="ssn" aria-label="Season"></select>
 </div>
-<p class="scount" id="scount" aria-live="polite"></p>
 </div>
-<div class="block"><div id="slist"></div></div>
+<div class="block"><p class="scount" id="scount" aria-live="polite"></p><div id="slist"></div></div>
 </div>
 
 </div></main>
@@ -244,7 +268,9 @@ const DAY=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
 const fmt=iso=>{const [y,m,d]=iso.split("-").map(Number);return MON[m-1]+" "+d+", "+y};
 const fmtDay=iso=>{const [y,m,d]=iso.split("-").map(Number);return DAY[new Date(y,m-1,d).getDay()]+", "+fmt(iso)};
 const safeUrl=u=>/^https:\/\//i.test(String(u||"").trim())?String(u).trim():"";
-const C=window.CONFIG||{};
+// If data.js fails to load (e.g. a typo), still read the sheet from this address.
+const DEFAULT_DATA_URL="https://script.google.com/macros/s/AKfycbxQF7_aCIbA3cezcFjpPZhqa-HixxfMLWcWK1n4UAYq3r2LVJX1R4WyPwvLhhGAAuONng/exec";
+const C=Object.assign({dataUrl:DEFAULT_DATA_URL},window.CONFIG||{});
 if(safeUrl(C.editUrl)){const a=$("editlink");a.href=safeUrl(C.editUrl);a.hidden=false;}
 /* season tabs: 26-1 Spring, 26-S Summer, 26-2 Fall, 26-W Winter (the winter after the fall of that year) */
 const SEASON=/^\d{2}-[1-9SW]$/i;
@@ -289,15 +315,16 @@ function fitCites(){document.querySelectorAll(".cite.compact").forEach(c=>{
 window.addEventListener("resize",()=>{clearTimeout(window.__fc);window.__fc=setTimeout(fitCites,120)});
 const names=s=>`<span class="names">${String(s||"").split(/\s*,\s*/).filter(Boolean).map(n=>`<span>${esc(n)}</span>`).join("")}</span>`;
 const count=n=>n+(n===1?" session":" sessions");
-function rows(list){return `<dl class="kv">${list.filter(x=>x&&x[1]).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${v}</dd>`).join("")}</dl>`}
+const WIDE=new Set(["Members","Topic","Main reading","Other readings","Last session"]);
+function rows(list){return `<dl class="kv">${list.filter(x=>x&&x[1]).map(([k,v])=>`<div class="kvi${WIDE.has(k)?" wide":""}"><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join("")}</dl>`}
 function sessionRows(r,withLink,compact){
  const others=String(r.o||"").split(/\n+/).map(x=>x.trim()).filter(Boolean);
  return rows([["Leader",esc(r.p||"TBC")],["Topic",r.t?esc(r.t):""],["Main reading",cite(r.r,compact)],["Other readings",others.map(x=>cite(x,compact)).join("")],
-  ["Materials",withLink&&safeUrl(r.u)?`<a href="${esc(safeUrl(r.u))}" target="_blank" rel="noopener">Materials (members only)</a>`:""]])}
+ ])+(withLink&&safeUrl(r.u)?`<p class="mat"><a href="${esc(safeUrl(r.u))}" target="_blank" rel="noopener">Materials (members only)</a></p>`:"")}
 function entry(r){
  const tag=nx&&r.d===nx.d?'<span class="tag">NEXT</span>':"";
  const sea=r._s?`<a class="sea" href="#/season/${esc(r._s)}">${esc(term(r._s))} · ${esc(r._s)} ML</a>`:"";
- return `<div class="ent">${sea}<p class="when">${whenText(r)}${tag}</p>${sessionRows(r,true)}</div>`}
+ return `<div class="ent${tag?" next":""}">${sea}<p class="when">${whenText(r)}${tag}</p>${sessionRows(r,true,true)}</div>`}
 function seasonRows(s,withMembers){const i=s.info||{};const past=s!==seasons[0];
  return rows([["Term",i.term?esc(i.term):""],["When",i.when?esc(i.when):""],["Time",i.time?esc(i.time):""],["Venue",i.venue?esc(i.venue):""],
   ["Sessions",past?count(s.sessions.length):""],["Members",withMembers&&i.members?names(i.members):""]])}
@@ -323,6 +350,7 @@ function renderSeason(s){
  $("ss-members").outerHTML=`<div id="ss-members">${(s.info&&s.info.members)?names(s.info.members):"–"}</div>`;
  const list=s.sessions.slice().sort((a,b)=>b.d.localeCompare(a.d));
  $("ss-list").innerHTML=list.length?list.map(entry).join(""):'<p class="msg">No sessions listed yet.</p>';
+ requestAnimationFrame(fitCites); if(document.fonts)document.fonts.ready.then(fitCites);
 }
 // Search across all seasons: every word must appear in the leader, topic, readings, date or season name.
 const fold=t=>String(t||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
@@ -349,8 +377,11 @@ function writeSearchHash(){const u=new URLSearchParams();if($("sq").value.trim()
 function runSearch(){
  const words=fold($("sq").value).split(/\s+/).filter(Boolean), p=$("sp").value, sn=$("ssn").value;
  const list=allSessions().filter(r=>(!sn||r._s===sn)&&(!p||String(r.p||"").split(/\s*,\s*/).includes(p))&&words.every(w=>hay(r).includes(w)));
- $("scount").textContent=list.length?count(list.length)+(words.length||p||sn?" found":" in all seasons"):"No sessions match. Try fewer or different words.";
+ const total=seasons.reduce((n,x)=>n+x.sessions.length,0), filtered=words.length||p||sn;
+ $("scount").textContent=!total?"No sessions yet.":list.length?count(list.length)+(filtered?" found":" in all seasons"):"No sessions match. Try fewer or different words.";
+ $("scount").classList.toggle("empty",!list.length);
  $("slist").innerHTML=list.map(entry).join("");
+ requestAnimationFrame(fitCites);
  markText($("slist"),words.map(w=>$("sq").value.split(/\s+/).find(o=>fold(o)===w)||w));
 }
 let stimer;
