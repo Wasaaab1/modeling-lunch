@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-HExEp5V+zlQ+IUl7sr7RAp5bQ8DUgzTFnLurVL24Oa4='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-vzNYRF41gG2Cp8+6tdoTUazjhOhBimtmv6XzvN04ADc='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Modeling Lunch</title>
@@ -117,7 +117,9 @@ dl.kv dd{margin:0;max-width:68ch;align-self:start;overflow-wrap:break-word}
 .cite .ti{font-weight:600}
 .cite.compact .src{white-space:nowrap}
 .cite.compact.stack .src{display:block;white-space:normal}
-.nextb dl.kv dd{max-width:92ch}
+/* PC: the journal follows the title on the same line and wraps like ordinary text */
+@media(min-width:601px){.cite.compact .src,.cite.compact.stack .src{display:inline;white-space:normal}.srcbr{display:none}}
+.nextb dl.kv dd{max-width:none}
 .names{display:flex;flex-wrap:wrap;column-gap:.35em}
 .names span{max-width:100%}
 .names span:not(:last-child)::after{content:","}
@@ -133,7 +135,7 @@ dl.kv dd{margin:0;max-width:68ch;align-self:start;overflow-wrap:break-word}
 /* sessions: one card per session; grey left edge, red for the next session */
 .ent{border:1px solid var(--line);border-left:3px solid var(--edge);border-radius:0 10px 10px 0;padding:18px 22px;margin:0 0 14px}
 .ent.next{border-left-color:var(--red)}
-.ent dl.kv dd{max-width:92ch}
+.ent dl.kv dd{max-width:none}
 @media(min-width:601px){
  /* value column lines up with the Season info list above (card border 3px + padding 22px) */
 }
@@ -305,7 +307,7 @@ function cite(c,compact){
   // Not in INFORMS form: show it as plain text (no bold) rather than guess where the title is.
   return `<span class="cite">${esc(c)}</span>`}
  if(compact)return `<span class="cite compact">${esc(m[1])}<br><span class="ti">${esc(m[2])}</span> <span class="src">${third}</span></span>`;
- return `<span class="cite">${esc(m[1])}<br><span class="ti">${esc(m[2])}</span><br>${third}</span>`}
+ return `<span class="cite">${esc(m[1])}<br><span class="ti">${esc(m[2])}</span><br class="srcbr"> ${third}</span>`}
 function fitCites(){document.querySelectorAll(".cite.compact").forEach(c=>{
  const ti=c.querySelector(".ti"),src=c.querySelector(".src");if(!ti||!src)return;
  c.classList.remove("stack");
